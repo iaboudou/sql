@@ -1,0 +1,5 @@
+generate db file:
+    docker exec containerName pg_dump -U postgres --clean --if-exists dbname > db.sql
+
+execute dbfile:
+    docker exec -i containerName psql -U postgres -d dbname < db.sql
