@@ -38,3 +38,13 @@ select statut, count(statut) from reservation group by(statut);
 select client_id, count(client_id) from reservation group by(client_id) having (count(client_id) > 2);
 
 -- 8 --> total encaissé par véhicule;
+select reservation.vehicule_id, sum(paiement.montant_centimes) from reservation
+left join vehicule on reservation.vehicule_id=vehicule.id
+left join paiement on paiement.reservation_id=reservation.id
+group by vehicule.id, reservation.vehicule_id;
+
+--9 --> entretiens prévus dans 30 jours
+select * from entretien where ( date_prevue >= current_date and date_prevue <= current_date + 30);
+
+-- 10 --> top 3 des véhicules les plus loués avec LIMIT
+select vehicule_id, count(vehicule_id) from reservation group by vehicule_id order by count(vehicule_id) desc limit 3;
